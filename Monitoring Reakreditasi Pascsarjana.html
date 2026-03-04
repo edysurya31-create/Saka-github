@@ -1,0 +1,2630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitoring Akreditasi S2 Adm Kes UNIQHBA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: #f0f2f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .header .subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .countdown-container {
+            margin-top: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .countdown-info {
+            flex: 1;
+        }
+        
+        .countdown-info span {
+            font-size: 24px;
+            margin: 0 5px;
+        }
+        
+        .event-selector {
+            background: rgba(255,255,255,0.3);
+            color: white;
+            border: 1px solid white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+            min-width: 200px;
+        }
+        
+        .event-selector option {
+            background: #1e3c72;
+            color: white;
+        }
+        
+        .btn-edit-event {
+            background: rgba(255,255,255,0.3);
+            color: white;
+            border: 1px solid white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+        
+        .btn-edit-event:hover {
+            background: white;
+            color: #1e3c72;
+        }
+        
+        .event-badge {
+            background: rgba(255,255,255,0.2);
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 14px;
+            margin-right: 10px;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        
+        /* Info Panel */
+        .info-panel {
+            background: #e7f3ff;
+            border-left: 5px solid #1e3c72;
+            color: #1e3c72;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+        
+        .info-panel:hover {
+            background: #d4e4ff;
+        }
+        
+        .drive-guide {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+        }
+        
+        .drive-guide h4 {
+            color: #1e3c72;
+            margin-bottom: 10px;
+        }
+        
+        .drive-guide ol {
+            margin-left: 20px;
+            color: #555;
+        }
+        
+        .drive-guide li {
+            margin-bottom: 5px;
+        }
+        
+        /* Progress Overview Card */
+        .progress-overview {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid #e0e0e0;
+        }
+        
+        .progress-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1e3c72;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .progress-title span {
+            background: #1e3c72;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+        
+        .progress-main-bar {
+            width: 100%;
+            height: 30px;
+            background: #e9ecef;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 15px 0;
+            position: relative;
+        }
+        
+        .progress-main-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #28a745, #20c997);
+            border-radius: 15px;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 15px;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+        
+        .progress-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .progress-stat-item {
+            text-align: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .progress-stat-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #1e3c72;
+        }
+        
+        .progress-stat-label {
+            font-size: 13px;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .progress-stat-value.ada {
+            color: #28a745;
+        }
+        
+        .progress-stat-value.tidak {
+            color: #dc3545;
+        }
+        
+        .progress-stat-value.link {
+            color: #17a2b8;
+        }
+        
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .stat-card h3 {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        
+        .stat-number {
+            font-size: 36px;
+            font-weight: bold;
+            color: #1e3c72;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: #999;
+            font-size: 13px;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4CAF50, #45a049);
+            border-radius: 4px;
+            transition: width 0.3s;
+        }
+        
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .btn-primary {
+            background: #1e3c72;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        
+        .btn-primary:hover {
+            background: #2a5298;
+        }
+        
+        .btn-success {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        
+        .btn-success:hover {
+            background: #218838;
+        }
+        
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        
+        .btn-danger:hover {
+            background: #c82333;
+        }
+        
+        .btn-warning {
+            background: #ffc107;
+            color: #333;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        
+        .btn-warning:hover {
+            background: #e0a800;
+        }
+        
+        .btn-info {
+            background: #17a2b8;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        
+        .btn-info:hover {
+            background: #138496;
+        }
+        
+        /* Filter Section */
+        .filter-section {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .filter-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1e3c72;
+            margin-bottom: 15px;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.2s;
+            opacity: 0.7;
+        }
+        
+        .filter-btn.all {
+            background: #1e3c72;
+            color: white;
+        }
+        
+        .filter-btn.ada {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .filter-btn.tidak {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .filter-btn.active {
+            opacity: 1;
+            transform: scale(1.02);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .filter-btn:hover {
+            opacity: 1;
+            transform: scale(0.98);
+        }
+        
+        /* Tim Cards */
+        .tim-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .tim-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-left: 5px solid;
+            transition: all 0.3s;
+        }
+        
+        .tim-card:hover {
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .tim-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .tim-header h3 {
+            font-size: 18px;
+            color: #333;
+        }
+        
+        .tim-koordinator {
+            font-size: 12px;
+            color: #666;
+            background: #f5f5f5;
+            padding: 3px 8px;
+            border-radius: 15px;
+            max-width: 150px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        
+        .tim-members {
+            font-size: 11px;
+            color: #666;
+            margin-top: 5px;
+            padding: 5px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            max-height: 60px;
+            overflow-y: auto;
+        }
+        
+        .tim-members span {
+            display: inline-block;
+            background: #e9ecef;
+            padding: 2px 5px;
+            border-radius: 3px;
+            margin: 2px;
+        }
+        
+        .tim-progress {
+            margin: 15px 0;
+        }
+        
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+        
+        .priority-list {
+            margin-top: 15px;
+            font-size: 12px;
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 8px;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+        
+        .priority-list strong {
+            color: #dc3545;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .priority-list ul {
+            list-style: none;
+            padding-left: 0;
+            margin: 0;
+        }
+        
+        .priority-list li {
+            margin-bottom: 5px;
+            padding: 3px 0;
+            border-bottom: 1px dashed #dee2e6;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .priority-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .priority-links {
+            display: flex;
+            gap: 3px;
+        }
+        
+        .priority-link {
+            color: #1e3c72;
+            text-decoration: none;
+            font-size: 11px;
+            padding: 2px 4px;
+            background: #e9ecef;
+            border-radius: 3px;
+        }
+        
+        .priority-link:hover {
+            background: #dee2e6;
+        }
+        
+        .quick-update-tim {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 15px;
+        }
+        
+        .btn-quick-tim {
+            padding: 8px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        
+        .btn-quick-tim.ada {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .btn-quick-tim.tidak {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .btn-quick-tim:hover {
+            opacity: 0.8;
+            transform: scale(0.98);
+        }
+        
+        /* Data Table */
+        .data-table {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            overflow-x: auto;
+        }
+        
+        .data-table h3 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+        
+        th {
+            background: #f8f9fa;
+            padding: 12px 8px;
+            text-align: left;
+            font-weight: 600;
+            color: #666;
+            border-bottom: 2px solid #dee2e6;
+            position: sticky;
+            top: 0;
+            background: #f8f9fa;
+        }
+        
+        td {
+            padding: 10px 8px;
+            border-bottom: 1px solid #eee;
+            vertical-align: middle;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            display: inline-block;
+        }
+        
+        .status-ada {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status-tidak {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .btn-small {
+            padding: 3px 6px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 10px;
+            margin: 0 2px;
+        }
+        
+        .btn-small.ada {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .btn-small.edit {
+            background: #1e3c72;
+            color: white;
+        }
+        
+        .btn-small.hapus {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .btn-small.link {
+            background: #17a2b8;
+            color: white;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .links-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3px;
+        }
+        
+        .link-item {
+            background: #e9ecef;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-size: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+        }
+        
+        .link-item a {
+            color: #1e3c72;
+            text-decoration: none;
+        }
+        
+        .link-item a:hover {
+            text-decoration: underline;
+        }
+        
+        .btn-hapus-link {
+            background: none;
+            border: none;
+            color: #dc3545;
+            cursor: pointer;
+            font-size: 12px;
+            padding: 0 2px;
+        }
+        
+        .btn-hapus-link:hover {
+            font-weight: bold;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+        }
+        
+        .modal-content {
+            position: relative;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 700px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .modal-content h2 {
+            color: #1e3c72;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 60px;
+        }
+        
+        .form-group small {
+            display: block;
+            margin-top: 5px;
+            color: #666;
+            font-size: 12px;
+        }
+        
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            margin-top: 5px;
+            flex-wrap: wrap;
+        }
+        
+        .radio-group label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: normal;
+            cursor: pointer;
+        }
+        
+        .members-container {
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 10px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .member-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+        
+        .member-row input {
+            flex: 1;
+            padding: 6px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        .btn-tambah-member {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        .btn-tambah-member:hover {
+            background: #218838;
+        }
+        
+        .links-container {
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 10px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .link-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+        
+        .link-row input {
+            flex: 1;
+            padding: 6px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        .btn-tambah-link {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        .btn-tambah-link:hover {
+            background: #218838;
+        }
+        
+        .btn-simpan {
+            background: #1e3c72;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+        
+        .btn-simpan:hover {
+            background: #2a5298;
+        }
+        
+        .close {
+            float: right;
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+        }
+        
+        .close:hover {
+            color: #333;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #999;
+            font-size: 12px;
+        }
+        
+        /* Tab Navigation */
+        .tab-container {
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        
+        .tab-buttons {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 2px solid #dee2e6;
+            flex-wrap: wrap;
+        }
+        
+        .tab-btn {
+            flex: 1;
+            min-width: 120px;
+            padding: 15px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            color: #666;
+            transition: all 0.2s;
+        }
+        
+        .tab-btn:hover {
+            background: #e9ecef;
+        }
+        
+        .tab-btn.active {
+            background: white;
+            color: #1e3c72;
+            border-bottom: 3px solid #1e3c72;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 20px;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* Admin Table */
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .admin-table th {
+            background: #f8f9fa;
+            padding: 10px;
+            text-align: left;
+        }
+        
+        .admin-table td {
+            padding: 8px 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .admin-table tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .btn-edit-data {
+            background: #ffc107;
+            color: #333;
+            border: none;
+            padding: 3px 8px;
+            border-radius: 3px;
+            cursor: pointer;
+            margin-right: 5px;
+        }
+        
+        .btn-hapus-data {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 3px 8px;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        
+        /* Event List */
+        .event-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .event-item {
+            background: rgba(255,255,255,0.1);
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 13px;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>📊 MONITORING AKREDITASI S2 ADMINISTRASI KESEHATAN</h1>
+            <div class="subtitle">Universitas Qamarul Huda Badaruddin (UNIQHBA) Bagu</div>
+            
+            <!-- Countdown dengan Pilihan Kegiatan -->
+            <div class="countdown-container">
+                <div class="countdown-info" id="countdownDisplay">
+                    <span id="days">13</span> hari <span id="hours">00</span> jam <span id="minutes">00</span> menit <span id="seconds">00</span> detik
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <select id="eventSelector" class="event-selector" onchange="changeSelectedEvent()">
+                        <!-- Akan diisi oleh JavaScript -->
+                    </select>
+                    <button class="btn-edit-event" onclick="openTambahEventModal()">✏️ Atur Kegiatan</button>
+                </div>
+            </div>
+            
+            <!-- Event Badges -->
+            <div class="event-list" id="eventList"></div>
+        </div>
+        
+        <!-- Info Panel -->
+        <div class="info-panel" onclick="toggleDriveGuide()">
+            <div style="font-size: 24px;">ℹ️</div>
+            <div>
+                <strong>Klik di sini untuk melihat panduan upload ke Google Drive</strong>
+            </div>
+        </div>
+        
+        <!-- Drive Guide (Hidden by default) -->
+        <div id="driveGuide" class="drive-guide" style="display: none;">
+            <h4>📁 Cara Upload dan Mendapatkan Link Google Drive:</h4>
+            <ol>
+                <li>Buka <strong>Google Drive</strong> (drive.google.com)</li>
+                <li>Klik <strong>Baru > Upload file</strong></li>
+                <li>Pilih file yang akan diupload (PDF, JPG, PNG, DOCX, dll)</li>
+                <li>Tunggu hingga upload selesai</li>
+                <li>Klik kanan pada file → <strong>Bagikan</strong></li>
+                <li>Klik <strong>Ubah</strong> pada pengaturan izin</li>
+                <li>Pilih <strong>"Siapa saja yang memiliki tautan"</strong></li>
+                <li>Pastikan akses <strong>"Pembaca"</strong> (bisa dilihat, tidak bisa diedit)</li>
+                <li>Klik <strong>Salin tautan</strong></li>
+                <li>Tempel link di aplikasi ini</li>
+            </ol>
+            <p style="color: #dc3545; margin-top: 10px;">
+                ⚠️ Pastikan akses file adalah "Siapa saja yang memiliki tautan" agar asesor bisa membuka tanpa login.
+            </p>
+        </div>
+        
+        <!-- Progress Overview Card -->
+        <div class="progress-overview" id="progressOverview">
+            <!-- Akan diisi oleh JavaScript -->
+        </div>
+        
+        <!-- Tab Navigation -->
+        <div class="tab-container">
+            <div class="tab-buttons">
+                <button class="tab-btn active" onclick="openTab('dashboard')">📊 DASHBOARD</button>
+                <button class="tab-btn" onclick="openTab('kelolaTim')">👥 KELOLA TIM</button>
+                <button class="tab-btn" onclick="openTab('kelolaData')">📋 KELOLA DATA</button>
+                <button class="tab-btn" onclick="openTab('kelolaEvent')">📅 KELOLA KEGIATAN</button>
+            </div>
+            
+            <!-- Dashboard Tab -->
+            <div id="dashboard" class="tab-content active">
+                <!-- Stats Cards -->
+                <div class="stats-grid" id="statsContainer"></div>
+                
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="btn-success" onclick="exportData()">📥 Export Data ke CSV</button>
+                    <button class="btn-danger" onclick="resetToTidak()">🔄 Reset Semua ke TIDAK</button>
+                    <button class="btn-warning" onclick="bulkUpdatePerTim()">📋 Bulk Update per Tim</button>
+                </div>
+                
+                <!-- Filter Buttons -->
+                <div class="filter-section">
+                    <div class="filter-title">🔍 Filter Data</div>
+                    <div class="filter-buttons">
+                        <button class="filter-btn all active" onclick="filterData('all', this)">📋 Semua Data</button>
+                        <button class="filter-btn ada" onclick="filterData('Ada', this)">✅ Status Ada</button>
+                        <button class="filter-btn tidak" onclick="filterData('Tidak', this)">❌ Status Tidak</button>
+                    </div>
+                </div>
+                
+                <!-- Tim Cards -->
+                <div class="tim-grid" id="timGrid"></div>
+                
+                <!-- Data Table -->
+                <div class="data-table">
+                    <h3>📋 Detail Data Per Kriteria</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Tim</th>
+                                <th>Kriteria</th>
+                                <th>Nama Data</th>
+                                <th>Koordinator</th>
+                                <th>Status</th>
+                                <th>Keterangan</th>
+                                <th>Link Bukti</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Kelola Tim Tab -->
+            <div id="kelolaTim" class="tab-content">
+                <h3 style="color: #1e3c72; margin-bottom: 20px;">👥 KELOLA TIM DAN ANGGOTA</h3>
+                
+                <div class="action-buttons">
+                    <button class="btn-primary" onclick="openTambahTimModal()">➕ Tambah Tim Baru</button>
+                </div>
+                
+                <div class="data-table" style="margin-top: 20px;">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Nama Tim</th>
+                                <th>Koordinator</th>
+                                <th>Anggota</th>
+                                <th>Jumlah Data</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="timTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Kelola Data Tab -->
+            <div id="kelolaData" class="tab-content">
+                <h3 style="color: #1e3c72; margin-bottom: 20px;">📋 KELOLA MASTER DATA</h3>
+                
+                <div class="action-buttons">
+                    <button class="btn-primary" onclick="openTambahDataModal()">➕ Tambah Data Baru</button>
+                </div>
+                
+                <div class="data-table" style="margin-top: 20px;">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Tim</th>
+                                <th>Kriteria</th>
+                                <th>Nama Data</th>
+                                <th>Koordinator</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Kelola Event Tab -->
+            <div id="kelolaEvent" class="tab-content">
+                <h3 style="color: #1e3c72; margin-bottom: 20px;">📅 KELOLA KEGIATAN AKREDITASI</h3>
+                
+                <div class="action-buttons">
+                    <button class="btn-primary" onclick="openTambahEventModal()">➕ Tambah Kegiatan Baru</button>
+                </div>
+                
+                <div class="data-table" style="margin-top: 20px;">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Nama Kegiatan</th>
+                                <th>Tanggal</th>
+                                <th>Jam</th>
+                                <th>Sisa Waktu</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="eventTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            © 2026 Tim Re-Akreditasi S2 Administrasi Kesehatan UNIQHBA | Last update: <span id="lastUpdate"></span>
+            <br>Data tersimpan otomatis di browser Anda
+        </div>
+    </div>
+    
+    <!-- Modal Update Status -->
+    <div id="updateModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('updateModal')">&times;</span>
+            <h2 id="modalTitle">📝 Update Data</h2>
+            
+            <input type="hidden" id="modalId">
+            
+            <div class="form-group">
+                <label>Status</label>
+                <div class="radio-group">
+                    <label>
+                        <input type="radio" name="modalStatus" value="Ada"> ✅ Ada (Sudah Tersedia)
+                    </label>
+                    <label>
+                        <input type="radio" name="modalStatus" value="Tidak" checked> ❌ Tidak (Belum Tersedia)
+                    </label>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>Keterangan</label>
+                <textarea id="modalKeterangan" rows="2" placeholder="Contoh: File di folder Drive / Sudah di scan / dll"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>🔗 Link Bukti (Multiple link - bisa lebih dari 3)</label>
+                <div id="linksContainer"></div>
+                <button type="button" class="btn-tambah-link" onclick="tambahLinkField()">➕ Tambah Link</button>
+                <small>💡 Upload file ke Google Drive, set akses publik, lalu tempel link-nya</small>
+            </div>
+            
+            <button class="btn-simpan" onclick="saveUpdate()">💾 SIMPAN PERUBAHAN</button>
+        </div>
+    </div>
+    
+    <!-- Modal Bulk Update -->
+    <div id="bulkModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('bulkModal')">&times;</span>
+            <h2>📋 Bulk Update per Tim</h2>
+            
+            <div class="form-group">
+                <label>Pilih Tim</label>
+                <select id="bulkTim" class="form-control">
+                    <!-- Akan diisi oleh JavaScript -->
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Update Status Menjadi</label>
+                <div class="radio-group">
+                    <label>
+                        <input type="radio" name="bulkStatus" value="Ada" checked> ✅ Ada Semua
+                    </label>
+                    <label>
+                        <input type="radio" name="bulkStatus" value="Tidak"> ❌ Tidak Semua
+                    </label>
+                </div>
+            </div>
+            
+            <button class="btn-simpan" onclick="saveBulkUpdate()">UPDATE SEMUA DATA TIM</button>
+        </div>
+    </div>
+    
+    <!-- Modal Tambah/Edit Data -->
+    <div id="dataModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('dataModal')">&times;</span>
+            <h2 id="dataModalTitle">➕ Tambah Data Baru</h2>
+            
+            <input type="hidden" id="dataModalIndex" value="-1">
+            
+            <div class="form-group">
+                <label>ID Data</label>
+                <input type="text" id="dataId" placeholder="Contoh: VMTS01, KUR01, dll">
+                <small>Gunakan kode unik untuk memudahkan identifikasi</small>
+            </div>
+            
+            <div class="form-group">
+                <label>Tim</label>
+                <select id="dataTim" class="form-control">
+                    <!-- Akan diisi oleh JavaScript -->
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Kriteria</label>
+                <input type="text" id="dataKriteria" placeholder="Contoh: VMTS, Kurikulum, dll">
+            </div>
+            
+            <div class="form-group">
+                <label>Nama Data</label>
+                <input type="text" id="dataNama" placeholder="Contoh: Dokumen VMTS Universitas">
+            </div>
+            
+            <div class="form-group">
+                <label>Koordinator</label>
+                <select id="dataKoordinator" class="form-control">
+                    <!-- Akan diisi oleh JavaScript (otomatis dari koordinator tim) -->
+                </select>
+                <small>Koordinator diambil dari data tim</small>
+            </div>
+            
+            <button class="btn-simpan" onclick="simpanDataMaster()">💾 SIMPAN DATA</button>
+        </div>
+    </div>
+    
+    <!-- Modal Tambah/Edit Tim -->
+    <div id="timModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('timModal')">&times;</span>
+            <h2 id="timModalTitle">👥 Tambah Tim Baru</h2>
+            
+            <input type="hidden" id="timModalIndex" value="-1">
+            
+            <div class="form-group">
+                <label>Nama Tim</label>
+                <input type="text" id="timNama" placeholder="Contoh: Tim Kriteria 1" value="Tim Kriteria ">
+            </div>
+            
+            <div class="form-group">
+                <label>Koordinator Tim</label>
+                <input type="text" id="timKoordinator" placeholder="Nama koordinator">
+            </div>
+            
+            <div class="form-group">
+                <label>Anggota Tim</label>
+                <div id="membersContainer"></div>
+                <button type="button" class="btn-tambah-member" onclick="tambahMemberField()">➕ Tambah Anggota</button>
+            </div>
+            
+            <button class="btn-simpan" onclick="simpanTim()">💾 SIMPAN TIM</button>
+        </div>
+    </div>
+    
+    <!-- Modal Tambah/Edit Event -->
+    <div id="eventModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('eventModal')">&times;</span>
+            <h2 id="eventModalTitle">📅 Tambah Kegiatan</h2>
+            
+            <input type="hidden" id="eventModalIndex" value="-1">
+            
+            <div class="form-group">
+                <label>Nama Kegiatan</label>
+                <input type="text" id="eventName" placeholder="Contoh: Asesmen Lapangan, Gladi Bersih, Reakreditasi">
+            </div>
+            
+            <div class="form-group">
+                <label>Tanggal Kegiatan</label>
+                <input type="date" id="eventDate">
+            </div>
+            
+            <div class="form-group">
+                <label>Jam (opsional)</label>
+                <input type="time" id="eventTime">
+            </div>
+            
+            <div class="form-group">
+                <label>Warna Tampilan</label>
+                <select id="eventColor">
+                    <option value="#28a745">Hijau</option>
+                    <option value="#dc3545">Merah</option>
+                    <option value="#ffc107">Kuning</option>
+                    <option value="#17a2b8">Biru Muda</option>
+                    <option value="#1e3c72">Biru Tua</option>
+                    <option value="#6f42c1">Ungu</option>
+                </select>
+            </div>
+            
+            <button class="btn-simpan" onclick="simpanEvent()">💾 SIMPAN KEGIATAN</button>
+        </div>
+    </div>
+
+    <script>
+        // DATA TIM KRITERIA (default 8 tim)
+        let timData = [
+            { 
+                nama: 'Tim Kriteria 1', 
+                koordinator: 'Bdn. Fuji Khairani, M.Kes', 
+                anggota: ['Ns. Baiq Dewi Asyura DM, S.Kep., M.Kes', 'Dr. Hasbullah, M.Pd', 'Lalu Haerul Azmi, S.Pd', 'H. L. Muhammad Taisir, S.Pd', 'Dyah Afifah Andari S.Pd., M.Pd'],
+                warna: '#FF6B6B'
+            },
+            { 
+                nama: 'Tim Kriteria 2', 
+                koordinator: 'Bdn. Fuji Khairani, M.Kes', 
+                anggota: ['Ns. Baiq Dewi Asyura DM, S.Kep., M.Kes', 'Dr. Hasbullah, M.Pd', 'Lalu Haerul Azmi, S.Pd', 'H. L. Muhammad Taisir, S.Pd', 'Dyah Afifah Andari S.Pd., M.Pd'],
+                warna: '#FF6B6B'
+            },
+            { 
+                nama: 'Tim Kriteria 3', 
+                koordinator: 'Yohana, MM', 
+                anggota: ['Temi Ainul Safitri, M.Pd', 'Baiq Dina Hardianti, M.Pd'],
+                warna: '#4ECDC4'
+            },
+            { 
+                nama: 'Tim Kriteria 4', 
+                koordinator: 'Ns. Suswinda Yuli Soetomo, S.Kep., MKM', 
+                anggota: ['Farizan Fahmi, M.Pd', 'Thauhidayatul Hidayah, M.Si'],
+                warna: '#45B7D1'
+            },
+            { 
+                nama: 'Tim Kriteria 5', 
+                koordinator: 'Dr. Lalu Indar Anggara Putra, M.Pd', 
+                anggota: ['Syarifatul Ulfa, M.Si', 'Anastasy Aqustiarini, M.Tr.Keb'],
+                warna: '#96CEB4'
+            },
+            { 
+                nama: 'Tim Kriteria 6', 
+                koordinator: 'Dr. Isnaini, M.Pd', 
+                anggota: ['Dr. Ramadhana Agung Pratama, M.Pd', 'Supiani Rahayu, M.Farm', 'H. Lalu Danial', 'Muh. Sapi\'i, S.Kom', 'Tirje Sukme, S.Kom'],
+                warna: '#FFE194'
+            },
+            { 
+                nama: 'Tim Kriteria 7', 
+                koordinator: 'Yohana, MM', 
+                anggota: ['Temi Ainul Safitri, M.Pd', 'Baiq Dina Hardianti, M.Pd'],
+                warna: '#4ECDC4'
+            },
+            { 
+                nama: 'Tim Kriteria 8', 
+                koordinator: 'Dr. Lalu Indar Anggara Putra, M.Pd', 
+                anggota: ['Syarifatul Ulfa, M.Si', 'Anastasy Aqustiarini, M.Tr.Keb'],
+                warna: '#96CEB4'
+            }
+        ];
+
+        // DATA KEGIATAN (Events)
+        let eventData = [
+            {
+                name: 'Asesmen Lapangan Awal',
+                date: '2026-03-17',
+                time: '08:00',
+                color: '#dc3545'
+            },
+            {
+                name: 'Gladi Bersih',
+                date: '2026-03-16',
+                time: '09:00',
+                color: '#ffc107'
+            },
+            {
+                name: 'Reviu Dokumen',
+                date: '2026-03-15',
+                time: '13:00',
+                color: '#17a2b8'
+            }
+        ];
+
+        // DATA MASTER - SEMUA STATUS "Tidak"
+        let masterData = [
+            // Tim Kriteria 1 - VMTS (10 data)
+            { id: 'VMTS01', tim: 'Tim Kriteria 1', kriteria: 'VMTS', nama: 'Dokumen VMTS Universitas', koordinator: 'Bdn. Fuji Khairani, M.Kes', status: 'Tidak', ket: '', links: [] },
+            { id: 'VMTS02', tim: 'Tim Kriteria 1', kriteria: 'VMTS', nama: 'Dokumen VMTS Fakultas', koordinator: 'Bdn. Fuji Khairani, M.Kes', status: 'Tidak', ket: '', links: [] },
+            { id: 'VMTS03', tim: 'Tim Kriteria 1', kriteria: 'VMTS', nama: 'Dokumen VMTS Prodi', koordinator: 'Bdn. Fuji Khairani, M.Kes', status: 'Tidak', ket: '', links: [] },
+            { id: 'VMTS04', tim: 'Tim Kriteria 1', kriteria: 'VMTS', nama: 'SK Tim Perumus VMTS', koordinator: 'Bdn. Fuji Khairani, M.Kes', status: 'Tidak', ket: '', links: [] },
+            { id: 'VMTS05', tim: 'Tim Kriteria 1', kriteria: 'VMTS', nama: 'Notulen rapat perumusan VMTS', koordinator: 'Bdn. Fuji Khairani, M.Kes', status: 'Tidak', ket: '', links: [] },
+            { id: 'VMTS06', tim: 'Tim Kriteria 1', kriteria: 'VMTS', nama: 'Daftar hadir rapat VMTS', koordinator: 'Bdn. Fuji Khairani, M.Kes', status: 'Tidak', ket: '', links: [] },
+            { id: 'VMTS07', tim: 'Tim Kriteria 1', kriteria: 'VMTS', nama: 'Dokumentasi foto rapat VMTS', koordinator: 'Bdn. Fuji Khairani, M.Kes', status: 'Tidak', ket: '', links: [] },
+            { id: 'VMTS08', tim: 'Tim Kriteria 1', kriteria: 'VMTS', nama: 'Bukti sosialisasi VMTS', koordinator: 'Bdn. Fuji Khairani, M.Kes', status: 'Tidak', ket: '', links: [] },
+            { id: 'VMTS09', tim: 'Tim Kriteria 1', kriteria: 'VMTS', nama: 'Dokumen Renstra', koordinator: 'Bdn. Fuji Khairani, M.Kes', status: 'Tidak', ket: '', links: [] },
+            { id: 'VMTS10', tim: 'Tim Kriteria 1', kriteria: 'VMTS', nama: 'Dokumen Renop', koordinator: 'Bdn. Fuji Khairani, M.Kes', status: 'Tidak', ket: '', links: [] },
+            
+            // Tim Kriteria 2 - Kurikulum (9 data)
+            { id: 'KUR01', tim: 'Tim Kriteria 2', kriteria: 'Kurikulum', nama: 'Dokumen Kurikulum Prodi', koordinator: 'Bdn. Fuji Khairani, M.Kes', status: 'Tidak', ket: '', links: [] },
+            { id: 'KUR02', tim: 'Tim Kriteria 2', kriteria: 'Kurikulum', nama: 'SK Tim Pengembang Kurikulum', koordinator: 'Bdn. Fuji Khairani, M.Kes', status: 'Tidak', ket: '', links: [] },
+            { id: 'KUR03', tim: 'Tim Kriteria 2', kriteria: 'Kurikulum', nama: 'Notulen rapat kurikulum', koordinator: 'Bdn. Fuji Khairani, M.Kes', status: 'Tidak', ket: '', links: [] },
+            { id: 'KUR04', tim: 'Tim Kriteria 2', kriteria: 'Kurikulum', nama: 'Daftar hadir rapat kurikulum', koordinator: 'Bdn. Fuji Khairani, M.Kes', status: 'Tidak', ket: '', links: [] },
+            { id: 'KUR05', tim: 'Tim Kriteria 2', kriteria: 'Kurikulum', nama: 'Peta Kompetensi', koordinator: 'Bdn. Fuji Khairani, M.Kes', status: 'Tidak', ket: '', links: [] },
+            { id: 'KUR06', tim: 'Tim Kriteria 2', kriteria: 'Kurikulum', nama: 'RPS semua mata kuliah', koordinator: 'Bdn. Fuji Khairani, M.Kes', status: 'Tidak', ket: '', links: [] },
+            { id: 'KUR07', tim: 'Tim Kriteria 2', kriteria: 'Kurikulum', nama: 'Daftar lahan praktik', koordinator: 'Bdn. Fuji Khairani, M.Kes', status: 'Tidak', ket: '', links: [] },
+            { id: 'KUR08', tim: 'Tim Kriteria 2', kriteria: 'Kurikulum', nama: 'MoU dengan RS mitra', koordinator: 'Bdn. Fuji Khairani, M.Kes', status: 'Tidak', ket: '', links: [] },
+            { id: 'KUR09', tim: 'Tim Kriteria 2', kriteria: 'Kurikulum', nama: 'Data tracer study', koordinator: 'Bdn. Fuji Khairani, M.Kes', status: 'Tidak', ket: '', links: [] },
+            
+            // Tim Kriteria 3 - Penilaian (6 data)
+            { id: 'PEN01', tim: 'Tim Kriteria 3', kriteria: 'Penilaian', nama: 'Kebijakan Penilaian', koordinator: 'Yohana, MM', status: 'Tidak', ket: '', links: [] },
+            { id: 'PEN02', tim: 'Tim Kriteria 3', kriteria: 'Penilaian', nama: 'SOP Penilaian', koordinator: 'Yohana, MM', status: 'Tidak', ket: '', links: [] },
+            { id: 'PEN03', tim: 'Tim Kriteria 3', kriteria: 'Penilaian', nama: 'Panduan Ujian', koordinator: 'Yohana, MM', status: 'Tidak', ket: '', links: [] },
+            { id: 'PEN04', tim: 'Tim Kriteria 3', kriteria: 'Penilaian', nama: 'Dokumen mekanisme banding', koordinator: 'Yohana, MM', status: 'Tidak', ket: '', links: [] },
+            { id: 'PEN05', tim: 'Tim Kriteria 3', kriteria: 'Penilaian', nama: 'Contoh logbook mahasiswa', koordinator: 'Yohana, MM', status: 'Tidak', ket: '', links: [] },
+            { id: 'PEN06', tim: 'Tim Kriteria 3', kriteria: 'Penilaian', nama: 'Data umpan balik mahasiswa', koordinator: 'Yohana, MM', status: 'Tidak', ket: '', links: [] },
+            
+            // Tim Kriteria 4 - Mahasiswa (12 data)
+            { id: 'MHS01', tim: 'Tim Kriteria 4', kriteria: 'Mahasiswa', nama: 'Kebijakan/SOP PMB', koordinator: 'Ns. Suswinda Yuli Soetomo, S.Kep., MKM', status: 'Tidak', ket: '', links: [] },
+            { id: 'MHS02', tim: 'Tim Kriteria 4', kriteria: 'Mahasiswa', nama: 'Data pendaftar 3 tahun', koordinator: 'Ns. Suswinda Yuli Soetomo, S.Kep., MKM', status: 'Tidak', ket: '', links: [] },
+            { id: 'MHS03', tim: 'Tim Kriteria 4', kriteria: 'Mahasiswa', nama: 'Data peserta seleksi', koordinator: 'Ns. Suswinda Yuli Soetomo, S.Kep., MKM', status: 'Tidak', ket: '', links: [] },
+            { id: 'MHS04', tim: 'Tim Kriteria 4', kriteria: 'Mahasiswa', nama: 'Data mahasiswa diterima', koordinator: 'Ns. Suswinda Yuli Soetomo, S.Kep., MKM', status: 'Tidak', ket: '', links: [] },
+            { id: 'MHS05', tim: 'Tim Kriteria 4', kriteria: 'Mahasiswa', nama: 'Data mahasiswa registrasi', koordinator: 'Ns. Suswinda Yuli Soetomo, S.Kep., MKM', status: 'Tidak', ket: '', links: [] },
+            { id: 'MHS06', tim: 'Tim Kriteria 4', kriteria: 'Mahasiswa', nama: 'Data daftar PA', koordinator: 'Ns. Suswinda Yuli Soetomo, S.Kep., MKM', status: 'Tidak', ket: '', links: [] },
+            { id: 'MHS07', tim: 'Tim Kriteria 4', kriteria: 'Mahasiswa', nama: 'Data pembagian mahasiswa per PA', koordinator: 'Ns. Suswinda Yuli Soetomo, S.Kep., MKM', status: 'Tidak', ket: '', links: [] },
+            { id: 'MHS08', tim: 'Tim Kriteria 4', kriteria: 'Mahasiswa', nama: 'Data beasiswa', koordinator: 'Ns. Suswinda Yuli Soetomo, S.Kep., MKM', status: 'Tidak', ket: '', links: [] },
+            { id: 'MHS09', tim: 'Tim Kriteria 4', kriteria: 'Mahasiswa', nama: 'Data organisasi kemahasiswaan', koordinator: 'Ns. Suswinda Yuli Soetomo, S.Kep., MKM', status: 'Tidak', ket: '', links: [] },
+            { id: 'MHS10', tim: 'Tim Kriteria 4', kriteria: 'Mahasiswa', nama: 'Kebijakan Kampus Sehat', koordinator: 'Ns. Suswinda Yuli Soetomo, S.Kep., MKM', status: 'Tidak', ket: '', links: [] },
+            { id: 'MHS11', tim: 'Tim Kriteria 4', kriteria: 'Mahasiswa', nama: 'SK Anti Kekerasan Seksual', koordinator: 'Ns. Suswinda Yuli Soetomo, S.Kep., MKM', status: 'Tidak', ket: '', links: [] },
+            { id: 'MHS12', tim: 'Tim Kriteria 4', kriteria: 'Mahasiswa', nama: 'Data survei kepuasan mahasiswa', koordinator: 'Ns. Suswinda Yuli Soetomo, S.Kep., MKM', status: 'Tidak', ket: '', links: [] },
+            
+            // Tim Kriteria 5 - SDM (10 data)
+            { id: 'SDM01', tim: 'Tim Kriteria 5', kriteria: 'SDM', nama: 'Data dosen tetap (PDDikti)', koordinator: 'Dr. Lalu Indar Anggara Putra, M.Pd', status: 'Tidak', ket: '', links: [] },
+            { id: 'SDM02', tim: 'Tim Kriteria 5', kriteria: 'SDM', nama: 'Data tenaga kependidikan', koordinator: 'Dr. Lalu Indar Anggara Putra, M.Pd', status: 'Tidak', ket: '', links: [] },
+            { id: 'SDM03', tim: 'Tim Kriteria 5', kriteria: 'SDM', nama: 'Laporan BKD', koordinator: 'Dr. Lalu Indar Anggara Putra, M.Pd', status: 'Tidak', ket: '', links: [] },
+            { id: 'SDM04', tim: 'Tim Kriteria 5', kriteria: 'SDM', nama: 'Kebijakan pengembangan SDM', koordinator: 'Dr. Lalu Indar Anggara Putra, M.Pd', status: 'Tidak', ket: '', links: [] },
+            { id: 'SDM05', tim: 'Tim Kriteria 5', kriteria: 'SDM', nama: 'Roadmap Penelitian', koordinator: 'Dr. Lalu Indar Anggara Putra, M.Pd', status: 'Tidak', ket: '', links: [] },
+            { id: 'SDM06', tim: 'Tim Kriteria 5', kriteria: 'SDM', nama: 'Roadmap PkM', koordinator: 'Dr. Lalu Indar Anggara Putra, M.Pd', status: 'Tidak', ket: '', links: [] },
+            { id: 'SDM07', tim: 'Tim Kriteria 5', kriteria: 'SDM', nama: 'Data penelitian dosen 3 tahun', koordinator: 'Dr. Lalu Indar Anggara Putra, M.Pd', status: 'Tidak', ket: '', links: [] },
+            { id: 'SDM08', tim: 'Tim Kriteria 5', kriteria: 'SDM', nama: 'Data PkM dosen 3 tahun', koordinator: 'Dr. Lalu Indar Anggara Putra, M.Pd', status: 'Tidak', ket: '', links: [] },
+            { id: 'SDM09', tim: 'Tim Kriteria 5', kriteria: 'SDM', nama: 'Data publikasi dosen', koordinator: 'Dr. Lalu Indar Anggara Putra, M.Pd', status: 'Tidak', ket: '', links: [] },
+            { id: 'SDM10', tim: 'Tim Kriteria 5', kriteria: 'SDM', nama: 'Data HKI/Paten', koordinator: 'Dr. Lalu Indar Anggara Putra, M.Pd', status: 'Tidak', ket: '', links: [] },
+            
+            // Tim Kriteria 6 - Sarpras (12 data)
+            { id: 'SAR01', tim: 'Tim Kriteria 6', kriteria: 'Sarpras', nama: 'Inventaris ruang kuliah', koordinator: 'Dr. Isnaini, M.Pd', status: 'Tidak', ket: '', links: [] },
+            { id: 'SAR02', tim: 'Tim Kriteria 6', kriteria: 'Sarpras', nama: 'Inventaris laboratorium', koordinator: 'Dr. Isnaini, M.Pd', status: 'Tidak', ket: '', links: [] },
+            { id: 'SAR03', tim: 'Tim Kriteria 6', kriteria: 'Sarpras', nama: 'Inventaris perpustakaan', koordinator: 'Dr. Isnaini, M.Pd', status: 'Tidak', ket: '', links: [] },
+            { id: 'SAR04', tim: 'Tim Kriteria 6', kriteria: 'Sarpras', nama: 'Dokumentasi foto sarpras', koordinator: 'Dr. Isnaini, M.Pd', status: 'Tidak', ket: '', links: [] },
+            { id: 'SAR05', tim: 'Tim Kriteria 6', kriteria: 'Sarpras', nama: 'Data akses internet', koordinator: 'Dr. Isnaini, M.Pd', status: 'Tidak', ket: '', links: [] },
+            { id: 'SAR06', tim: 'Tim Kriteria 6', kriteria: 'Sarpras', nama: 'Data LMS/elearning', koordinator: 'Dr. Isnaini, M.Pd', status: 'Tidak', ket: '', links: [] },
+            { id: 'SAR07', tim: 'Tim Kriteria 6', kriteria: 'Sarpras', nama: 'Data RS mitra praktik', koordinator: 'Dr. Isnaini, M.Pd', status: 'Tidak', ket: '', links: [] },
+            { id: 'SAR08', tim: 'Tim Kriteria 6', kriteria: 'Sarpras', nama: 'MoU dengan RS', koordinator: 'Dr. Isnaini, M.Pd', status: 'Tidak', ket: '', links: [] },
+            { id: 'SAR09', tim: 'Tim Kriteria 6', kriteria: 'Sarpras', nama: 'Database jurnal online', koordinator: 'Dr. Isnaini, M.Pd', status: 'Tidak', ket: '', links: [] },
+            { id: 'SAR10', tim: 'Tim Kriteria 6', kriteria: 'Sarpras', nama: 'Laporan keuangan 3 tahun', koordinator: 'Dr. Isnaini, M.Pd', status: 'Tidak', ket: '', links: [] },
+            { id: 'SAR11', tim: 'Tim Kriteria 6', kriteria: 'Sarpras', nama: 'Data alokasi anggaran', koordinator: 'Dr. Isnaini, M.Pd', status: 'Tidak', ket: '', links: [] },
+            { id: 'SAR12', tim: 'Tim Kriteria 6', kriteria: 'Sarpras', nama: 'Data survei kepuasan sarpras', koordinator: 'Dr. Isnaini, M.Pd', status: 'Tidak', ket: '', links: [] },
+            
+            // Tim Kriteria 7 - Mutu (7 data)
+            { id: 'MUT01', tim: 'Tim Kriteria 7', kriteria: 'Mutu', nama: 'Dokumen Kebijakan SPMI', koordinator: 'Yohana, MM', status: 'Tidak', ket: '', links: [] },
+            { id: 'MUT02', tim: 'Tim Kriteria 7', kriteria: 'Mutu', nama: 'Dokumen Manual SPMI', koordinator: 'Yohana, MM', status: 'Tidak', ket: '', links: [] },
+            { id: 'MUT03', tim: 'Tim Kriteria 7', kriteria: 'Mutu', nama: 'Dokumen Standar SPMI', koordinator: 'Yohana, MM', status: 'Tidak', ket: '', links: [] },
+            { id: 'MUT04', tim: 'Tim Kriteria 7', kriteria: 'Mutu', nama: 'Dokumen Formulir SPMI', koordinator: 'Yohana, MM', status: 'Tidak', ket: '', links: [] },
+            { id: 'MUT05', tim: 'Tim Kriteria 7', kriteria: 'Mutu', nama: 'Struktur LPMI', koordinator: 'Yohana, MM', status: 'Tidak', ket: '', links: [] },
+            { id: 'MUT06', tim: 'Tim Kriteria 7', kriteria: 'Mutu', nama: 'Laporan AMI 3 tahun', koordinator: 'Yohana, MM', status: 'Tidak', ket: '', links: [] },
+            { id: 'MUT07', tim: 'Tim Kriteria 7', kriteria: 'Mutu', nama: 'Bukti tindak lanjut AMI', koordinator: 'Yohana, MM', status: 'Tidak', ket: '', links: [] },
+            
+            // Tim Kriteria 8 - Tata Kelola (4 data)
+            { id: 'TATA01', tim: 'Tim Kriteria 8', kriteria: 'Tata Kelola', nama: 'Struktur organisasi', koordinator: 'Dr. Lalu Indar Anggara Putra, M.Pd', status: 'Tidak', ket: '', links: [] },
+            { id: 'TATA02', tim: 'Tim Kriteria 8', kriteria: 'Tata Kelola', nama: 'Dokumen Tupoksi', koordinator: 'Dr. Lalu Indar Anggara Putra, M.Pd', status: 'Tidak', ket: '', links: [] },
+            { id: 'TATA03', tim: 'Tim Kriteria 8', kriteria: 'Tata Kelola', nama: 'Dokumen manajemen risiko', koordinator: 'Dr. Lalu Indar Anggara Putra, M.Pd', status: 'Tidak', ket: '', links: [] },
+            { id: 'TATA04', tim: 'Tim Kriteria 8', kriteria: 'Tata Kelola', nama: 'Notulen rapat dengan dosen', koordinator: 'Dr. Lalu Indar Anggara Putra, M.Pd', status: 'Tidak', ket: '', links: [] }
+        ];
+
+        // State untuk filter
+        let currentFilter = 'all';
+        let currentFilterButton = null;
+        
+        // Event yang dipilih untuk countdown
+        let selectedEventIndex = 0; // Default ke event pertama
+        
+        // Load data dari localStorage
+        function loadData() {
+            const savedData = localStorage.getItem('akreditasiDataFinalKegiatan');
+            if (savedData) {
+                masterData = JSON.parse(savedData);
+            }
+            
+            const savedTim = localStorage.getItem('akreditasiTim');
+            if (savedTim) {
+                timData = JSON.parse(savedTim);
+            }
+            
+            const savedEvents = localStorage.getItem('akreditasiEvents');
+            if (savedEvents) {
+                eventData = JSON.parse(savedEvents);
+            }
+            
+            const savedSelectedEvent = localStorage.getItem('selectedEventIndex');
+            if (savedSelectedEvent) {
+                selectedEventIndex = parseInt(savedSelectedEvent);
+            }
+            
+            updateLastUpdate();
+            renderAll();
+            renderTimTable();
+            renderAdminTable();
+            renderEventTable();
+            populateTimDropdowns();
+            populateEventSelector();
+            renderEventBadges();
+            updateCountdown();
+        }
+        
+        // Save data ke localStorage
+        function saveData() {
+            localStorage.setItem('akreditasiDataFinalKegiatan', JSON.stringify(masterData));
+            localStorage.setItem('akreditasiTim', JSON.stringify(timData));
+            localStorage.setItem('akreditasiEvents', JSON.stringify(eventData));
+            localStorage.setItem('selectedEventIndex', selectedEventIndex);
+            updateLastUpdate();
+            renderProgressOverview();
+            renderAll();
+            renderTimTable();
+            renderAdminTable();
+            renderEventTable();
+            populateTimDropdowns();
+            populateEventSelector();
+            renderEventBadges();
+        }
+        
+        // Populate semua dropdown tim
+        function populateTimDropdowns() {
+            // Populate bulk update dropdown
+            const bulkSelect = document.getElementById('bulkTim');
+            if (bulkSelect) {
+                bulkSelect.innerHTML = '';
+                timData.forEach(tim => {
+                    bulkSelect.innerHTML += `<option value="${tim.nama}">${tim.nama} - ${tim.koordinator}</option>`;
+                });
+            }
+            
+            // Populate dataTim dropdown di modal data
+            const dataTimSelect = document.getElementById('dataTim');
+            if (dataTimSelect) {
+                dataTimSelect.innerHTML = '';
+                timData.forEach(tim => {
+                    dataTimSelect.innerHTML += `<option value="${tim.nama}">${tim.nama} - ${tim.koordinator}</option>`;
+                });
+            }
+            
+            // Populate koordinator dropdown
+            const koordinatorSelect = document.getElementById('dataKoordinator');
+            if (koordinatorSelect) {
+                koordinatorSelect.innerHTML = '';
+                // Ambil semua koordinator unik dari timData
+                const koordinators = [...new Set(timData.map(tim => tim.koordinator))];
+                koordinators.forEach(koord => {
+                    koordinatorSelect.innerHTML += `<option value="${koord}">${koord}</option>`;
+                });
+            }
+        }
+        
+        // Populate event selector di header
+        function populateEventSelector() {
+            const selector = document.getElementById('eventSelector');
+            if (!selector) return;
+            
+            selector.innerHTML = '';
+            eventData.forEach((event, index) => {
+                const option = document.createElement('option');
+                option.value = index;
+                option.textContent = event.name;
+                if (index === selectedEventIndex) {
+                    option.selected = true;
+                }
+                selector.appendChild(option);
+            });
+        }
+        
+        // Ganti event yang dipilih
+        function changeSelectedEvent() {
+            const selector = document.getElementById('eventSelector');
+            selectedEventIndex = parseInt(selector.value);
+            saveData();
+            updateCountdown();
+        }
+        
+        // Update timestamp
+        function updateLastUpdate() {
+            const now = new Date();
+            document.getElementById('lastUpdate').textContent = 
+                now.toLocaleDateString('id-ID') + ' ' + now.toLocaleTimeString('id-ID');
+        }
+        
+        // Hitung mundur real-time berdasarkan event yang dipilih
+        function updateCountdown() {
+            if (eventData.length === 0) {
+                document.getElementById('countdownDisplay').innerHTML = 'Belum ada kegiatan';
+                return;
+            }
+            
+            const selectedEvent = eventData[selectedEventIndex] || eventData[0];
+            if (!selectedEvent) return;
+            
+            const targetDateStr = selectedEvent.date + (selectedEvent.time ? 'T' + selectedEvent.time : 'T00:00:00');
+            const targetDate = new Date(targetDateStr);
+            const now = new Date();
+            const diff = targetDate - now;
+            
+            if (diff <= 0) {
+                document.getElementById('countdownDisplay').innerHTML = `${selectedEvent.name}: <span style="color: #ffc107;">SUDAH TERLAMPAUI</span>`;
+            } else {
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+                
+                document.getElementById('countdownDisplay').innerHTML = `${selectedEvent.name}: <span id="days">${days}</span> hari <span id="hours">${hours.toString().padStart(2, '0')}</span> jam <span id="minutes">${minutes.toString().padStart(2, '0')}</span> menit <span id="seconds">${seconds.toString().padStart(2, '0')}</span> detik`;
+            }
+        }
+        
+        // Render event badges di header
+        function renderEventBadges() {
+            const eventList = document.getElementById('eventList');
+            let html = '';
+            
+            eventData.forEach(event => {
+                const targetDateStr = event.date + (event.time ? 'T' + event.time : 'T00:00:00');
+                const targetDate = new Date(targetDateStr);
+                const now = new Date();
+                const diff = targetDate - now;
+                
+                let status = '';
+                if (diff <= 0) {
+                    status = '✅ Selesai';
+                } else {
+                    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                    status = `${days} hari lagi`;
+                }
+                
+                html += `
+                    <div class="event-item" style="background: ${event.color}20; border-color: ${event.color}; color: white;">
+                        ${event.name}: ${new Date(event.date).toLocaleDateString('id-ID')} (${status})
+                    </div>
+                `;
+            });
+            
+            eventList.innerHTML = html;
+        }
+        
+        // Hitung statistik
+        function calculateStats() {
+            const total = masterData.length;
+            const ada = masterData.filter(item => item.status === 'Ada').length;
+            const tidak = masterData.filter(item => item.status === 'Tidak').length;
+            const withLink = masterData.filter(item => item.links && item.links.length > 0).length;
+            
+            return { total, ada, tidak, withLink, progress: ((ada/total)*100).toFixed(1) };
+        }
+        
+        // Render Progress Overview
+        function renderProgressOverview() {
+            const stats = calculateStats();
+            const overview = document.getElementById('progressOverview');
+            
+            overview.innerHTML = `
+                <div class="progress-title">
+                    <span>📈 PROGRES KESELURUHAN</span>
+                    <span>${stats.progress}%</span>
+                </div>
+                
+                <div class="progress-main-bar">
+                    <div class="progress-main-fill" style="width: ${stats.progress}%">
+                        ${stats.progress}%
+                    </div>
+                </div>
+                
+                <div class="progress-stats-grid">
+                    <div class="progress-stat-item">
+                        <div class="progress-stat-value">${stats.total}</div>
+                        <div class="progress-stat-label">Total Data</div>
+                    </div>
+                    <div class="progress-stat-item">
+                        <div class="progress-stat-value ada">${stats.ada}</div>
+                        <div class="progress-stat-label">Status Ada</div>
+                    </div>
+                    <div class="progress-stat-item">
+                        <div class="progress-stat-value tidak">${stats.tidak}</div>
+                        <div class="progress-stat-label">Status Tidak</div>
+                    </div>
+                    <div class="progress-stat-item">
+                        <div class="progress-stat-value link">${stats.withLink}</div>
+                        <div class="progress-stat-label">Dengan Link</div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Render stats cards
+        function renderStats() {
+            const stats = calculateStats();
+            const statsContainer = document.getElementById('statsContainer');
+            
+            statsContainer.innerHTML = `
+                <div class="stat-card">
+                    <h3>Total Data</h3>
+                    <div class="stat-number">${stats.total}</div>
+                    <div class="stat-label">Semua kriteria</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Status Ada</h3>
+                    <div class="stat-number" style="color: #28a745;">${stats.ada}</div>
+                    <div class="stat-label">Sudah tersedia</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${stats.progress}%"></div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <h3>Status Tidak</h3>
+                    <div class="stat-number" style="color: #dc3545;">${stats.tidak}</div>
+                    <div class="stat-label">Belum tersedia</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Dengan Link</h3>
+                    <div class="stat-number" style="color: #17a2b8;">${stats.withLink}</div>
+                    <div class="stat-label">Bukti sudah diupload</div>
+                </div>
+            `;
+        }
+        
+        // Render tim cards
+        function renderTimCards() {
+            const timColors = {
+                'Tim Kriteria 1': '#FF6B6B',
+                'Tim Kriteria 2': '#FF6B6B',
+                'Tim Kriteria 3': '#4ECDC4',
+                'Tim Kriteria 4': '#45B7D1',
+                'Tim Kriteria 5': '#96CEB4',
+                'Tim Kriteria 6': '#FFE194',
+                'Tim Kriteria 7': '#4ECDC4',
+                'Tim Kriteria 8': '#96CEB4'
+            };
+            
+            let html = '';
+            
+            timData.forEach(tim => {
+                const dataTim = masterData.filter(item => item.tim === tim.nama);
+                const total = dataTim.length;
+                const ada = dataTim.filter(item => item.status === 'Ada').length;
+                const tidak = dataTim.filter(item => item.status === 'Tidak').length;
+                const withLink = dataTim.filter(item => item.links && item.links.length > 0).length;
+                const progress = total > 0 ? ((ada/total)*100).toFixed(1) : 0;
+                
+                // Ambil data yang statusnya Tidak untuk ditampilkan
+                const dataTidak = dataTim.filter(item => item.status === 'Tidak').slice(0, 3);
+                
+                // Tampilkan anggota (max 3)
+                const anggotaDisplay = tim.anggota.slice(0, 3).map(a => `<span>${a}</span>`).join('');
+                const sisaAnggota = tim.anggota.length > 3 ? ` +${tim.anggota.length - 3}` : '';
+                
+                html += `
+                    <div class="tim-card" style="border-left-color: ${timColors[tim.nama] || '#1e3c72'}">
+                        <div class="tim-header">
+                            <h3>${tim.nama}</h3>
+                            <span class="tim-koordinator">${tim.koordinator}</span>
+                        </div>
+                        
+                        <div class="tim-members">
+                            ${anggotaDisplay} ${sisaAnggota}
+                        </div>
+                        
+                        <div class="tim-progress">
+                            <div class="progress-label">
+                                <span>Progress</span>
+                                <span>${ada}/${total} (${progress}%)</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: ${progress}%"></div>
+                            </div>
+                            <div style="font-size: 11px; margin-top: 5px; color: #17a2b8;">
+                                🔗 Dengan Link: ${withLink} data
+                            </div>
+                        </div>
+                        
+                        ${dataTidak.length > 0 ? `
+                            <div class="priority-list">
+                                <strong>⚠️ Prioritas (${tidak} data kurang):</strong>
+                                <ul>
+                                    ${dataTidak.map(item => {
+                                        const linkCount = item.links ? item.links.length : 0;
+                                        return `
+                                            <li>
+                                                <span>• ${item.nama.substring(0, 30)}...</span>
+                                                <div class="priority-links">
+                                                    ${linkCount > 0 ? `<span class="priority-link">🔗${linkCount}</span>` : ''}
+                                                </div>
+                                            </li>
+                                        `;
+                                    }).join('')}
+                                    ${tidak > 3 ? `<li style="color: #999;">... dan ${tidak-3} data lainnya</li>` : ''}
+                                </ul>
+                            </div>
+                        ` : `
+                            <div class="priority-list" style="background: #d4edda;">
+                                <strong style="color: #28a745;">✅ Semua data lengkap!</strong>
+                            </div>
+                        `}
+                        
+                        <div class="quick-update-tim">
+                            <button class="btn-quick-tim ada" onclick="quickUpdateTim('${tim.nama}', 'Ada')">✅ Set Semua Ada</button>
+                            <button class="btn-quick-tim tidak" onclick="quickUpdateTim('${tim.nama}', 'Tidak')">❌ Set Semua Tidak</button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            document.getElementById('timGrid').innerHTML = html;
+        }
+        
+        // Render table
+        function renderTable() {
+            let filteredData = masterData;
+            if (currentFilter !== 'all') {
+                filteredData = masterData.filter(item => item.status === currentFilter);
+            }
+            
+            let html = '';
+            filteredData.forEach(item => {
+                const linkCount = item.links ? item.links.length : 0;
+                let linksHtml = '';
+                
+                if (linkCount > 0) {
+                    linksHtml = '<div class="links-container">';
+                    item.links.forEach((link, idx) => {
+                        linksHtml += `
+                            <div class="link-item">
+                                <a href="${link}" target="_blank">🔗${idx+1}</a>
+                            </div>
+                        `;
+                    });
+                    linksHtml += '</div>';
+                } else {
+                    linksHtml = '-';
+                }
+                
+                html += `
+                    <tr>
+                        <td><strong>${item.id}</strong></td>
+                        <td>${item.tim}</td>
+                        <td>${item.kriteria}</td>
+                        <td>${item.nama}</td>
+                        <td>${item.koordinator}</td>
+                        <td>
+                            <span class="status-badge ${item.status === 'Ada' ? 'status-ada' : 'status-tidak'}">
+                                ${item.status === 'Ada' ? '✅ Ada' : '❌ Tidak'}
+                            </span>
+                        </td>
+                        <td>${item.ket || '-'}</td>
+                        <td>${linksHtml}</td>
+                        <td>
+                            <button class="btn-small ada" onclick="quickUpdate('${item.id}', 'Ada')">✅</button>
+                            <button class="btn-small edit" onclick="openModal('${item.id}')">✏️</button>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            document.getElementById('tableBody').innerHTML = html;
+        }
+        
+        // Render admin table (untuk kelola data)
+        function renderAdminTable() {
+            let html = '';
+            masterData.forEach((item, index) => {
+                html += `
+                    <tr>
+                        <td>${item.id}</td>
+                        <td>${item.tim}</td>
+                        <td>${item.kriteria}</td>
+                        <td>${item.nama}</td>
+                        <td>${item.koordinator}</td>
+                        <td>
+                            <button class="btn-edit-data" onclick="editDataMaster(${index})">✏️ Edit</button>
+                            <button class="btn-hapus-data" onclick="hapusDataMaster(${index})">🗑️ Hapus</button>
+                        </td>
+                    </tr>
+                `;
+            });
+            document.getElementById('adminTableBody').innerHTML = html;
+        }
+        
+        // Render tim table (untuk kelola tim)
+        function renderTimTable() {
+            let html = '';
+            timData.forEach((tim, index) => {
+                const jumlahData = masterData.filter(item => item.tim === tim.nama).length;
+                const anggotaText = tim.anggota.join(', ');
+                
+                html += `
+                    <tr>
+                        <td>${tim.nama}</td>
+                        <td>${tim.koordinator}</td>
+                        <td>${anggotaText.substring(0, 50)}${anggotaText.length > 50 ? '...' : ''}</td>
+                        <td>${jumlahData} data</td>
+                        <td>
+                            <button class="btn-edit-data" onclick="editTim(${index})">✏️ Edit</button>
+                            <button class="btn-hapus-data" onclick="hapusTim(${index})">🗑️ Hapus</button>
+                        </td>
+                    </tr>
+                `;
+            });
+            document.getElementById('timTableBody').innerHTML = html;
+        }
+        
+        // Render event table (untuk kelola kegiatan)
+        function renderEventTable() {
+            let html = '';
+            eventData.forEach((event, index) => {
+                const targetDateStr = event.date + (event.time ? 'T' + event.time : 'T00:00:00');
+                const targetDate = new Date(targetDateStr);
+                const now = new Date();
+                const diff = targetDate - now;
+                
+                let countdownText = '';
+                let statusClass = '';
+                
+                if (diff <= 0) {
+                    countdownText = 'Selesai';
+                    statusClass = 'status-ada';
+                } else {
+                    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    countdownText = `${days} hari ${hours} jam lagi`;
+                    statusClass = 'status-tidak';
+                }
+                
+                html += `
+                    <tr>
+                        <td>${event.name} ${selectedEventIndex === index ? '⭐' : ''}</td>
+                        <td>${new Date(event.date).toLocaleDateString('id-ID')}</td>
+                        <td>${event.time || '-'}</td>
+                        <td>${countdownText}</td>
+                        <td><span class="status-badge ${statusClass}">${diff <= 0 ? 'Selesai' : 'Mendatang'}</span></td>
+                        <td>
+                            <button class="btn-edit-data" onclick="editEvent(${index})">✏️ Edit</button>
+                            <button class="btn-hapus-data" onclick="hapusEvent(${index})">🗑️ Hapus</button>
+                        </td>
+                    </tr>
+                `;
+            });
+            document.getElementById('eventTableBody').innerHTML = html;
+        }
+        
+        // Render semua komponen
+        function renderAll() {
+            renderProgressOverview();
+            renderStats();
+            renderTimCards();
+            renderTable();
+        }
+        
+        // Filter data
+        function filterData(status, btn) {
+            currentFilter = status;
+            
+            if (currentFilterButton) {
+                currentFilterButton.classList.remove('active');
+            }
+            btn.classList.add('active');
+            currentFilterButton = btn;
+            
+            renderTable();
+        }
+        
+        // Quick update single data
+        function quickUpdate(id, status) {
+            const item = masterData.find(d => d.id === id);
+            if (item) {
+                item.status = status;
+                saveData();
+                renderAll();
+            }
+        }
+        
+        // Quick update semua data dalam satu tim
+        function quickUpdateTim(timNama, status) {
+            if (confirm(`Yakin ingin mengupdate SEMUA data ${timNama} menjadi status ${status}?`)) {
+                masterData.forEach(item => {
+                    if (item.tim === timNama) {
+                        item.status = status;
+                    }
+                });
+                saveData();
+                renderAll();
+            }
+        }
+        
+        // Reset semua ke Tidak
+        function resetToTidak() {
+            if (confirm('Yakin ingin mereset SEMUA data ke status TIDAK? Semua progress akan hilang.')) {
+                masterData.forEach(item => {
+                    item.status = 'Tidak';
+                    item.ket = '';
+                    item.links = [];
+                });
+                saveData();
+                renderAll();
+                renderAdminTable();
+            }
+        }
+        
+        // Modal functions
+        let currentId = null;
+        
+        function openModal(id) {
+            currentId = id;
+            const item = masterData.find(d => d.id === id);
+            
+            document.getElementById('modalId').value = item.id;
+            document.getElementById('modalKeterangan').value = item.ket || '';
+            
+            // Set radio button
+            const radios = document.getElementsByName('modalStatus');
+            for(let radio of radios) {
+                if(radio.value === item.status) {
+                    radio.checked = true;
+                    break;
+                }
+            }
+            
+            // Render links
+            renderLinksContainer(item.links || []);
+            
+            document.getElementById('updateModal').style.display = 'block';
+        }
+        
+        function renderLinksContainer(links = []) {
+            const container = document.getElementById('linksContainer');
+            let html = '';
+            
+            links.forEach((link, index) => {
+                html += `
+                    <div class="link-row" id="link-${index}">
+                        <input type="url" class="link-input" value="${link}" placeholder="https://drive.google.com/...">
+                        <button class="btn-small hapus" onclick="hapusLink(${index})">🗑️</button>
+                    </div>
+                `;
+            });
+            
+            // Tambah satu baris kosong jika belum ada link
+            if (links.length === 0) {
+                html += `
+                    <div class="link-row" id="link-0">
+                        <input type="url" class="link-input" value="" placeholder="https://drive.google.com/...">
+                        <button class="btn-small hapus" onclick="hapusLink(0)" disabled style="opacity:0.5">🗑️</button>
+                    </div>
+                `;
+            }
+            
+            container.innerHTML = html;
+        }
+        
+        function tambahLinkField() {
+            const container = document.getElementById('linksContainer');
+            const currentLinks = document.querySelectorAll('.link-row').length;
+            const newIndex = currentLinks;
+            
+            const newRow = document.createElement('div');
+            newRow.className = 'link-row';
+            newRow.id = `link-${newIndex}`;
+            newRow.innerHTML = `
+                <input type="url" class="link-input" value="" placeholder="https://drive.google.com/...">
+                <button class="btn-small hapus" onclick="hapusLink(${newIndex})">🗑️</button>
+            `;
+            container.appendChild(newRow);
+        }
+        
+        function hapusLink(index) {
+            if (confirm('Hapus link ini?')) {
+                const linkRow = document.getElementById(`link-${index}`);
+                if (linkRow) {
+                    linkRow.remove();
+                    
+                    // Rename indices
+                    const rows = document.querySelectorAll('.link-row');
+                    rows.forEach((row, newIndex) => {
+                        row.id = `link-${newIndex}`;
+                        const hapusBtn = row.querySelector('.btn-small.hapus');
+                        hapusBtn.setAttribute('onclick', `hapusLink(${newIndex})`);
+                    });
+                }
+            }
+        }
+        
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+        
+        function saveUpdate() {
+            const status = document.querySelector('input[name="modalStatus"]:checked').value;
+            const keterangan = document.getElementById('modalKeterangan').value;
+            
+            // Collect links
+            const linkInputs = document.querySelectorAll('.link-input');
+            const links = [];
+            linkInputs.forEach(input => {
+                if (input.value.trim() !== '') {
+                    links.push(input.value.trim());
+                }
+            });
+            
+            // Update data
+            const index = masterData.findIndex(d => d.id === currentId);
+            if (index !== -1) {
+                masterData[index].status = status;
+                masterData[index].ket = keterangan;
+                masterData[index].links = links;
+                
+                saveData();
+                renderAll();
+                closeModal('updateModal');
+                alert('Data berhasil diupdate!');
+            }
+        }
+        
+        // Bulk Modal functions
+        function bulkUpdatePerTim() {
+            populateTimDropdowns();
+            document.getElementById('bulkModal').style.display = 'block';
+        }
+        
+        function saveBulkUpdate() {
+            const timNama = document.getElementById('bulkTim').value;
+            const status = document.querySelector('input[name="bulkStatus"]:checked').value;
+            
+            if (confirm(`Yakin ingin mengupdate SEMUA data ${timNama} menjadi status ${status}?`)) {
+                masterData.forEach(item => {
+                    if (item.tim === timNama) {
+                        item.status = status;
+                    }
+                });
+                
+                saveData();
+                renderAll();
+                closeModal('bulkModal');
+                alert(`Data ${timNama} berhasil diupdate!`);
+            }
+        }
+        
+        // Data Master CRUD
+        function openTambahDataModal() {
+            document.getElementById('dataModalTitle').textContent = '➕ Tambah Data Baru';
+            document.getElementById('dataModalIndex').value = '-1';
+            document.getElementById('dataId').value = '';
+            document.getElementById('dataNama').value = '';
+            document.getElementById('dataKriteria').value = '';
+            
+            populateTimDropdowns();
+            
+            document.getElementById('dataModal').style.display = 'block';
+        }
+        
+        function editDataMaster(index) {
+            const item = masterData[index];
+            document.getElementById('dataModalTitle').textContent = '✏️ Edit Data';
+            document.getElementById('dataModalIndex').value = index;
+            document.getElementById('dataId').value = item.id;
+            document.getElementById('dataNama').value = item.nama;
+            document.getElementById('dataKriteria').value = item.kriteria;
+            
+            populateTimDropdowns();
+            
+            // Set nilai tim dan koordinator
+            setTimeout(() => {
+                document.getElementById('dataTim').value = item.tim;
+                document.getElementById('dataKoordinator').value = item.koordinator;
+            }, 100);
+            
+            document.getElementById('dataModal').style.display = 'block';
+        }
+        
+        function hapusDataMaster(index) {
+            if (confirm('Yakin ingin menghapus data ini?')) {
+                masterData.splice(index, 1);
+                saveData();
+                renderAll();
+                renderAdminTable();
+            }
+        }
+        
+        function simpanDataMaster() {
+            const index = parseInt(document.getElementById('dataModalIndex').value);
+            const id = document.getElementById('dataId').value.trim();
+            const tim = document.getElementById('dataTim').value;
+            const kriteria = document.getElementById('dataKriteria').value.trim();
+            const nama = document.getElementById('dataNama').value.trim();
+            const koordinator = document.getElementById('dataKoordinator').value;
+            
+            // Validasi
+            if (!id || !tim || !kriteria || !nama || !koordinator) {
+                alert('Semua field harus diisi!');
+                return;
+            }
+            
+            // Cek duplikat ID
+            if (index === -1) {
+                const existing = masterData.find(item => item.id === id);
+                if (existing) {
+                    alert('ID sudah digunakan! Gunakan ID lain.');
+                    return;
+                }
+            }
+            
+            const newData = {
+                id: id,
+                tim: tim,
+                kriteria: kriteria,
+                nama: nama,
+                koordinator: koordinator,
+                status: 'Tidak',
+                ket: '',
+                links: []
+            };
+            
+            if (index === -1) {
+                // Tambah baru
+                masterData.push(newData);
+            } else {
+                // Edit
+                masterData[index] = { ...masterData[index], ...newData };
+            }
+            
+            saveData();
+            renderAll();
+            renderAdminTable();
+            closeModal('dataModal');
+            alert('Data berhasil disimpan!');
+        }
+        
+        // Tim CRUD
+        function openTambahTimModal() {
+            document.getElementById('timModalTitle').textContent = '➕ Tambah Tim Baru';
+            document.getElementById('timModalIndex').value = '-1';
+            document.getElementById('timNama').value = 'Tim Kriteria ';
+            document.getElementById('timKoordinator').value = '';
+            
+            // Render members container
+            renderMembersContainer([]);
+            
+            document.getElementById('timModal').style.display = 'block';
+        }
+        
+        function editTim(index) {
+            const tim = timData[index];
+            document.getElementById('timModalTitle').textContent = '✏️ Edit Tim';
+            document.getElementById('timModalIndex').value = index;
+            document.getElementById('timNama').value = tim.nama;
+            document.getElementById('timKoordinator').value = tim.koordinator;
+            
+            // Render members container
+            renderMembersContainer(tim.anggota || []);
+            
+            document.getElementById('timModal').style.display = 'block';
+        }
+        
+        function hapusTim(index) {
+            const tim = timData[index];
+            if (confirm(`Yakin ingin menghapus tim ${tim.nama}? Data yang terkait dengan tim ini akan tetap ada.`)) {
+                timData.splice(index, 1);
+                saveData();
+                renderTimTable();
+                populateTimDropdowns();
+                renderTimCards();
+            }
+        }
+        
+        function renderMembersContainer(members = []) {
+            const container = document.getElementById('membersContainer');
+            let html = '';
+            
+            members.forEach((member, index) => {
+                html += `
+                    <div class="member-row" id="member-${index}">
+                        <input type="text" class="member-input" value="${member}" placeholder="Nama anggota">
+                        <button class="btn-small hapus" onclick="hapusMember(${index})">🗑️</button>
+                    </div>
+                `;
+            });
+            
+            // Tambah satu baris kosong jika belum ada anggota
+            if (members.length === 0) {
+                html += `
+                    <div class="member-row" id="member-0">
+                        <input type="text" class="member-input" value="" placeholder="Nama anggota">
+                        <button class="btn-small hapus" onclick="hapusMember(0)" disabled style="opacity:0.5">🗑️</button>
+                    </div>
+                `;
+            }
+            
+            container.innerHTML = html;
+        }
+        
+        function tambahMemberField() {
+            const container = document.getElementById('membersContainer');
+            const currentMembers = document.querySelectorAll('.member-row').length;
+            const newIndex = currentMembers;
+            
+            const newRow = document.createElement('div');
+            newRow.className = 'member-row';
+            newRow.id = `member-${newIndex}`;
+            newRow.innerHTML = `
+                <input type="text" class="member-input" value="" placeholder="Nama anggota">
+                <button class="btn-small hapus" onclick="hapusMember(${newIndex})">🗑️</button>
+            `;
+            container.appendChild(newRow);
+        }
+        
+        function hapusMember(index) {
+            if (confirm('Hapus anggota ini?')) {
+                const memberRow = document.getElementById(`member-${index}`);
+                if (memberRow) {
+                    memberRow.remove();
+                    
+                    // Rename indices
+                    const rows = document.querySelectorAll('.member-row');
+                    rows.forEach((row, newIndex) => {
+                        row.id = `member-${newIndex}`;
+                        const hapusBtn = row.querySelector('.btn-small.hapus');
+                        hapusBtn.setAttribute('onclick', `hapusMember(${newIndex})`);
+                    });
+                }
+            }
+        }
+        
+        function simpanTim() {
+            const index = parseInt(document.getElementById('timModalIndex').value);
+            const nama = document.getElementById('timNama').value.trim();
+            const koordinator = document.getElementById('timKoordinator').value.trim();
+            
+            // Collect members
+            const memberInputs = document.querySelectorAll('.member-input');
+            const anggota = [];
+            memberInputs.forEach(input => {
+                if (input.value.trim() !== '') {
+                    anggota.push(input.value.trim());
+                }
+            });
+            
+            // Validasi
+            if (!nama || !koordinator) {
+                alert('Nama tim dan koordinator harus diisi!');
+                return;
+            }
+            
+            // Warna random untuk tim baru
+            const colors = ['#FF6B6B', '#4ECDC4', '#45B7D1', '#96CEB4', '#FFE194', '#9B59B6', '#6f42c1', '#fd7e14'];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            
+            const newTim = {
+                nama: nama,
+                koordinator: koordinator,
+                anggota: anggota,
+                warna: randomColor
+            };
+            
+            if (index === -1) {
+                // Tambah baru
+                timData.push(newTim);
+            } else {
+                // Edit
+                timData[index] = newTim;
+            }
+            
+            saveData();
+            renderTimTable();
+            populateTimDropdowns();
+            renderTimCards();
+            closeModal('timModal');
+            alert('Tim berhasil disimpan!');
+        }
+        
+        // Event CRUD
+        function openTambahEventModal() {
+            document.getElementById('eventModalTitle').textContent = '➕ Tambah Kegiatan Baru';
+            document.getElementById('eventModalIndex').value = '-1';
+            document.getElementById('eventName').value = '';
+            
+            // Set default date ke hari ini + 7 hari
+            const today = new Date();
+            today.setDate(today.getDate() + 7);
+            const year = today.getFullYear();
+            const month = String(today.getMonth() + 1).padStart(2, '0');
+            const day = String(today.getDate()).padStart(2, '0');
+            document.getElementById('eventDate').value = `${year}-${month}-${day}`;
+            
+            document.getElementById('eventTime').value = '08:00';
+            document.getElementById('eventColor').value = '#28a745';
+            
+            document.getElementById('eventModal').style.display = 'block';
+        }
+        
+        function editEvent(index) {
+            const event = eventData[index];
+            document.getElementById('eventModalTitle').textContent = '✏️ Edit Kegiatan';
+            document.getElementById('eventModalIndex').value = index;
+            document.getElementById('eventName').value = event.name;
+            document.getElementById('eventDate').value = event.date;
+            document.getElementById('eventTime').value = event.time || '';
+            document.getElementById('eventColor').value = event.color || '#28a745';
+            
+            document.getElementById('eventModal').style.display = 'block';
+        }
+        
+        function hapusEvent(index) {
+            if (confirm('Yakin ingin menghapus kegiatan ini?')) {
+                eventData.splice(index, 1);
+                
+                // Jika event yang dihapus adalah yang sedang dipilih, pilih event pertama
+                if (index === selectedEventIndex) {
+                    selectedEventIndex = eventData.length > 0 ? 0 : -1;
+                } else if (index < selectedEventIndex) {
+                    selectedEventIndex--;
+                }
+                
+                saveData();
+                renderEventTable();
+                populateEventSelector();
+                renderEventBadges();
+                updateCountdown();
+            }
+        }
+        
+        function simpanEvent() {
+            const index = parseInt(document.getElementById('eventModalIndex').value);
+            const name = document.getElementById('eventName').value.trim();
+            const date = document.getElementById('eventDate').value;
+            const time = document.getElementById('eventTime').value;
+            const color = document.getElementById('eventColor').value;
+            
+            if (!name || !date) {
+                alert('Nama kegiatan dan tanggal harus diisi!');
+                return;
+            }
+            
+            const newEvent = {
+                name: name,
+                date: date,
+                time: time,
+                color: color
+            };
+            
+            if (index === -1) {
+                // Tambah baru
+                eventData.push(newEvent);
+            } else {
+                // Edit
+                eventData[index] = newEvent;
+            }
+            
+            saveData();
+            renderEventTable();
+            populateEventSelector();
+            renderEventBadges();
+            updateCountdown();
+            closeModal('eventModal');
+            alert('Kegiatan berhasil disimpan!');
+        }
+        
+        // Export ke CSV
+        function exportData() {
+            let csv = 'ID,Tim,Kriteria,Nama Data,Koordinator,Status,Keterangan,Jumlah Link,Link 1,Link 2,Link 3,Link 4,Link 5\n';
+            
+            masterData.forEach(item => {
+                const links = item.links || [];
+                const row = [
+                    `"${item.id}"`,
+                    `"${item.tim}"`,
+                    `"${item.kriteria}"`,
+                    `"${item.nama}"`,
+                    `"${item.koordinator}"`,
+                    `"${item.status}"`,
+                    `"${item.ket || ''}"`,
+                    links.length,
+                    ...links.slice(0, 5).map(l => `"${l}"`),
+                    ...Array(5 - Math.min(links.length, 5)).fill('""')
+                ];
+                csv += row.join(',') + '\n';
+            });
+            
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `akreditasi_${new Date().toISOString().slice(0,10)}.csv`;
+            a.click();
+        }
+        
+        // Tab navigation
+        function openTab(tabName) {
+            const tabs = document.querySelectorAll('.tab-content');
+            const buttons = document.querySelectorAll('.tab-btn');
+            
+            tabs.forEach(tab => tab.classList.remove('active'));
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+            
+            if (tabName === 'kelolaData') {
+                renderAdminTable();
+            } else if (tabName === 'kelolaTim') {
+                renderTimTable();
+            } else if (tabName === 'kelolaEvent') {
+                renderEventTable();
+            }
+        }
+        
+        // Toggle Drive Guide
+        function toggleDriveGuide() {
+            const guide = document.getElementById('driveGuide');
+            if (guide.style.display === 'none' || guide.style.display === '') {
+                guide.style.display = 'block';
+            } else {
+                guide.style.display = 'none';
+            }
+        }
+        
+        // Inisialisasi
+        window.onload = function() {
+            loadData();
+            setInterval(updateCountdown, 1000); // Update setiap detik
+            
+            // Set default filter button
+            currentFilterButton = document.querySelector('.filter-btn.all');
+            
+            // Tutup modal jika klik di luar
+            window.onclick = function(event) {
+                if (event.target.classList.contains('modal')) {
+                    event.target.style.display = 'none';
+                }
+            }
+        };
+    </script>
+</body>
+</html>
